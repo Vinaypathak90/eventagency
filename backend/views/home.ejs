@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUIMB - Event Agency</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-red': 'rgba(243, 36, 54, 1)',
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- SLIDER STYLES --- */
+        .slide-container {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out; 
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .slide-container.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1);
+            transition: transform 6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .active .slide-img {
+            animation: kenBurns 6s infinite alternate linear;
+        }
+
+        /* --- TEXT ANIMATIONS --- */
+        .slide-content h1, 
+        .slide-content p, 
+        .slide-content button {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .active .slide-content p { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+        .active .slide-content h1 { transition-delay: 0.7s; opacity: 1; transform: translateY(0); }
+        .active .slide-content button { transition-delay: 0.9s; opacity: 1; transform: translateY(0); }
+
+
+        /* --- NAVBAR SCROLL --- */
+        #main-nav { transition: all 0.4s ease; }
+        #main-nav.scrolled {
+            background: white;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        /* Text colors change on scroll */
+        #main-nav.scrolled .nav-text, 
+        #main-nav.scrolled .mobile-toggle-btn { 
+            color: #2d2d2d; 
+        }
+        
+        /* Logo filter for scroll (if using white PNG logo) */
+        /* Uncomment this if your logo is white and needs to turn black on scroll */
+        /*
+        #main-nav.scrolled #brand-logo {
+            filter: invert(1) brightness(0);
+        }
+        */
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px; /* Adjust based on number of links */
+        }
+          /* Hide scrollbar for Chrome, Safari and Opera */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+@keyframes scroll {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); } 
+    }
+    .animate-marquee {
+        animation: scroll 40s linear infinite;
+    }
+    .hover\:pause-animation:hover {
+        animation-play-state: paused;
+    }
+    </style>
+</head>
+<body class="bg-white">
+
+    <div id="top-bar" class="fixed top-0 w-full z-50 transition-transform duration-300 bg-transparent border-b border-white/10 hidden md:block">
+        <div class="container mx-auto px-8 py-3 flex justify-between items-center text-white text-xs font-bold tracking-wide opacity-90">
+            <div class="flex items-center gap-6">
+                <span class="hover:text-brand-red transition cursor-pointer"><i class="fas fa-phone-alt mr-2"></i>(+91)  8791218377</span>
+                <span class="hover:text-brand-red transition cursor-pointer"><i class="fas fa-envelope mr-2"></i> vinaypathak2772@gmail.com</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <i class="fab fa-facebook-f hover:text-brand-red cursor-pointer"></i>
+                <i class="fab fa-twitter hover:text-brand-red cursor-pointer"></i>
+                <i class="fab fa-instagram hover:text-brand-red cursor-pointer"></i>
+            </div>
+        </div>
+    </div>
+
+   <nav id="main-nav" class="fixed top-0 md:top-12 w-full z-40 py-4 md:py-6 text-white transition-all duration-300">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between">
+                
+                <a href="#home" class="flex-shrink-0">
+                    <img src="/assets/blogo.png" 
+                         alt="BUIMB" 
+                         id="brand-logo"
+                         class="h-10 md:h-12 w-auto object-contain">
+                </a>
+
+                <ul class="hidden md:flex items-center gap-8 uppercase text-[13px] font-bold tracking-widest nav-text">
+                    <li><a href="#home" class="hover:text-brand-red transition-colors relative group">Home</a></li>
+                    <li><a href="#services-section" class="hover:text-brand-red transition-colors">Services</a></li>
+                    <li><a href="#about-planning" class="hover:text-brand-red transition-colors">Portfolio</a></li>
+                    <li><a href="#ourteam" class="hover:text-brand-red transition-colors">Our Team</a></li>
+                    <li><a href="#team-testimonials" class="hover:text-brand-red transition-colors">Testimonials</a></li>
+                    <li><a href="#contact-section" class="hover:text-brand-red transition-colors">Contact</a></li>
+                    
+                    <li class="ml-4">
+                        <a href="/auth" class="bg-gray-900 text-white px-6 py-3 rounded-full text-[11px] font-bold uppercase tracking-widest hover:bg-[#ddc1c2] hover:text-gray-900 transition-all duration-300 shadow-lg hover:shadow-xl flex items-center gap-2 transform hover:-translate-y-0.5">
+                            <i class="fas fa-user"></i> <span>Login</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:block nav-icon cursor-pointer hover:text-brand-red transition nav-text">
+                        <i class="fas fa-search text-lg"></i>
+                    </div>
+
+                    <button id="mobile-btn" class="md:hidden text-2xl mobile-toggle-btn focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" class="md:hidden bg-white mt-4 rounded-lg shadow-xl overflow-hidden max-h-0 transition-all duration-300">
+                <ul class="flex flex-col text-gray-800 font-bold uppercase text-sm tracking-wide">
+                    <li><a href="#home" class="block px-6 py-4 border-b border-gray-100 hover:text-brand-red hover:bg-gray-50">Home</a></li>
+                    <li><a href="#services-section" class="block px-6 py-4 border-b border-gray-100 hover:text-brand-red hover:bg-gray-50">Services</a></li>
+                    <li><a href="#about-planning" class="block px-6 py-4 border-b border-gray-100 hover:text-brand-red hover:bg-gray-50">Portfolio</a></li>
+                    <li><a href="#ourteam" class="block px-6 py-4 border-b border-gray-100 hover:text-brand-red hover:bg-gray-50">Our Team</a></li>
+                    <li><a href="#contact-section" class="block px-6 py-4 border-b border-gray-100 hover:text-brand-red hover:bg-gray-50">Contact</a></li>
+                    <li><a href="/auth" class="block px-6 py-4 bg-gray-50 text-brand-red"><i class="fas fa-user mr-2"></i> Login / Signup</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section  id="home" class="relative h-screen w-full overflow-hidden bg-gray-900">
+        <div class="slide-container active" data-index="0">
+            <div class="absolute inset-0 bg-black/30 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" class="slide-img">
+            <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white px-4">
+                <div class="slide-content max-w-4xl">
+                    <p class="uppercase tracking-[0.2em] mb-4 text-xs md:text-sm font-bold">Trust Us To Organize</p>
+                    <h1 class="font-serif italic text-5xl md:text-[5.5rem] leading-none mb-8 md:mb-10">Your special day</h1>
+                    <button class="bg-white text-gray-900 px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-widest text-xs hover:bg-brand-red hover:text-white transition-all duration-300 shadow-xl">
+                        Online Request
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-container" data-index="1">
+            <div class="absolute inset-0 bg-black/30 z-10"></div>
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" class="slide-img">
+            <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-center text-white px-4">
+                <div class="slide-content max-w-4xl">
+                    <p class="uppercase tracking-[0.2em] mb-4 text-xs md:text-sm font-bold">Beautiful Flowers</p>
+                    <h1 class="font-serif italic text-5xl md:text-[5.5rem] leading-none mb-8 md:mb-10">See you there!</h1>
+                    <button class="bg-white text-gray-900 px-8 md:px-10 py-3 md:py-4 font-bold uppercase tracking-widest text-xs hover:bg-brand-red hover:text-white transition-all duration-300 shadow-xl">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 animate-bounce">
+            <button id="next-btn" class="text-white hover:text-brand-red transition-colors"><i class="fas fa-chevron-down text-3xl"></i></button>
+        </div>
+    
+    </section>
+
+<section id="services-section" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            
+            <div class="text-center mb-10 md:mb-16 fade-in-section opacity-0 translate-y-10 transition-all duration-1000">
+                <p class="uppercase tracking-[0.2em] text-xs font-bold text-gray-400 mb-3">Our Services</p>
+                <h2 class="font-serif italic text-4xl md:text-5xl text[#393b32]">Let’s create your wedding</h2>
+                <p class="md:hidden text-xs text-gray-400 mt-2 animate-pulse">← Swipe to explore →</p>
+            </div>
+
+            <div class="flex overflow-x-auto pb-12 gap-6 snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:pb-0">
+
+                <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-100 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/30 z-10 transition-opacity duration-500 group-hover:bg-black/20"></div>
+                        
+                        <img src="/assets/lp-wedding-dj-band.jpg" 
+                             alt="Wedding Organization" 
+                             class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Organization</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-300 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/40 z-10 transition-opacity duration-500 group-hover:bg-black/25"></div>
+                        
+                        <img src="/assets/wedding-party-decoration-scene-background-free-photo.jpeg" 
+                             alt="Wedding Decoration" 
+                             class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Decoration</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-500 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/30 z-10 transition-opacity duration-500 group-hover:bg-black/20"></div>
+                        
+                        <img src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="Wedding Floristics" 
+                             class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Floristics</h3>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-100 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/30 z-10 transition-opacity duration-500 group-hover:bg-black/20"></div>
+                        <img src="/assets/lp-wedding-dj-band.jpg" alt="Wedding Organization" class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Catering</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-100 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/30 z-10 transition-opacity duration-500 group-hover:bg-black/20"></div>
+                        <img src="/assets/lp-wedding-dj-band.jpg" alt="Wedding Organization" class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Music</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card group relative cursor-pointer fade-in-section opacity-0 translate-y-10 transition-all duration-1000 delay-100 flex-shrink-0 w-[85vw] md:w-auto snap-center">
+                    <div class="absolute inset-0 bg-white rounded-2xl shadow-2xl transform scale-90 opacity-0 transition-all duration-500 ease-out group-hover:scale-105 group-hover:opacity-100 -z-10"></div>
+                    <div class="relative h-[450px] md:h-[500px] w-full overflow-hidden rounded-sm shadow-md transition-shadow duration-300 group-hover:shadow-none">
+                        <div class="absolute inset-0 bg-black/30 z-10 transition-opacity duration-500 group-hover:bg-black/20"></div>
+                        
+                        <img src="/assets/wedding-ceremony-music-playlist.jpg" alt="Wedding Organization" class="h-full w-full object-cover transition-transform duration-700 ease-in-out group-hover:scale-105 group-active:scale-125">
+                        
+                        <div class="absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+                            <span class="text-xs font-bold uppercase tracking-widest mb-2 opacity-90">Wedding</span>
+                            <h3 class="font-serif italic text-4xl">Music</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-1 md:hidden"></div>
+
+            </div>
+        </div>
+    </section>
+
+
+<section id="about-planning" class="py-24 bg-[#F9F8F4] overflow-hidden">
+        <div class="container mx-auto px-6">
+            
+            <div class="flex flex-col md:flex-row items-start justify-between gap-12 mb-20">
+                
+                <div class="md:w-5/12 relative fade-in-up opacity-0 translate-y-10 transition-all duration-1000">
+                    <h2 class="font-serif italic text-4xl md:text-5xl leading-tight text-[#393b32] mb-6 relative z-10">
+                        We will take on all<br>
+                        the worries and plan<br>
+                        your wedding
+                    </h2>
+                    <div class="absolute -right-10 -bottom-10 md:right-10 md:top-10 opacity-20 text-[#8e9277] pointer-events-none">
+                        <svg width="80" height="120" viewBox="0 0 100 150" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M50 140 C50 140 50 80 50 50 M50 50 C30 50 20 30 30 20 C40 10 60 10 70 20 C80 30 70 50 50 50 M50 90 C30 80 10 90 20 110 M50 110 C70 100 90 110 80 130" />
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="md:w-6/12 fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-200">
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6 font-sans">
+                        We strive to be unique, create a new style of work, always go hand in hand with excellence and surpass ourselves. Our projects are special, exceptional and have a quality mark.
+                    </p>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-8 font-sans">
+                        Our team consists of multidisciplinary professionals who take care of every little detail, which guarantees an absolute success of the event and maximum pleasure for everyone who attends it.
+                    </p>
+                    <button class="border border-gray-300 px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-[#8e9277] hover:text-white hover:border-[#8e9277] transition-all duration-300">
+                        View More
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative w-full mb-24 fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-300">
+                
+                <div class="flex flex-nowrap items-center justify-start md:justify-center gap-6 overflow-x-auto md:overflow-visible pb-8 md:pb-0 scrollbar-hide px-4 md:px-0">
+                    
+
+                    <div class="flex-shrink-0 w-[240px] h-[350px] md:w-[280px] md:h-[450px] overflow-hidden shadow-lg transform md:-translate-y-4">
+                        <img src="https://images.unsplash.com/photo-1546193430-c2d207739ed7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Bridesmaids">
+                    </div>
+
+                    <div class="flex-shrink-0 w-[300px] h-[200px] md:w-[450px] md:h-[280px] overflow-hidden shadow-xl z-10">
+                        <img src="https://images.unsplash.com/photo-1514813482567-2858e6c00ee1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Landscape">
+                    </div>
+
+                    <div class="flex-shrink-0 w-[240px] h-[350px] md:w-[280px] md:h-[450px] overflow-hidden shadow-lg transform md:-translate-y-4">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Kissing">
+                    </div>
+
+                    <div class="flex-shrink-0 w-[200px] h-[250px] md:w-[220px] md:h-[300px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" 
+                             class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" alt="Party">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center relative max-w-5xl mx-auto">
+                
+                <div class="hidden md:block absolute top-6 left-[25%] w-[15%] text-[#8e9277] opacity-40">
+                    <img src="/assets/image-removebg-preview.png" class="w-full opacity-50 h-8" alt="arrow">
+                    </div>
+                <div class="hidden md:block absolute top-6 right-[25%] w-[15%] text-[#8e9277] opacity-40">
+                     <img src="/assets/image-removebg-preview.png" class="w-full opacity-50 h-8" alt="arrow">
+                </div>
+
+                <div class="flex flex-col items-center fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-500">
+                    <div class="w-12 h-12 mb-4 text-[#8e9277] border border-[#8e9277] rounded p-2 flex items-center justify-center rotate-3 hover:rotate-0 transition-transform">
+                        <i class="far fa-envelope text-xl"></i>
+                    </div>
+                    <h3 class="font-serif italic text-xl text-[black] mb-2">Contact with us</h3>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider max-w-[200px] leading-relaxed">
+                        Call us or leave a request on the website
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-700">
+                    <div class="w-12 h-12 mb-4 text-[#8e9277] border border-[#8e9277] rounded p-2 flex items-center justify-center -rotate-3 hover:rotate-0 transition-transform">
+                        <i class="fas fa-file-signature text-xl"></i>
+                    </div>
+                    <h3 class="font-serif italic text-xl text-[black] mb-2">Sign a contract</h3>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider max-w-[200px] leading-relaxed">
+                        We sign a contract for the work
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-900">
+                    <div class="w-12 h-12 mb-4 text-[#8e9277] border border-[#8e9277] rounded p-2 flex items-center justify-center rotate-3 hover:rotate-0 transition-transform">
+                        <i class="fas fa-ring text-xl"></i>
+                    </div>
+                    <h3 class="font-serif italic text-xl text-[black] mb-2">Wedding day</h3>
+                    <p class="text-[11px] text-gray-500 uppercase tracking-wider max-w-[200px] leading-relaxed">
+                        Everything is ready for your special day
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+  
+ <section id="team-testimonials" class="py-24 bg-[#ddc1c2] text-gray-800 relative overflow-hidden">
+    
+    <div  id ="ourteam" class="absolute top-40 left-10 opacity-30 pointer-events-none hidden md:block text-white animate-pulse">
+        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M50 100 Q 10 50 50 0 Q 90 50 50 100 Z" />
+            <path d="M50 100 Q 30 60 10 40" />
+            <path d="M50 100 Q 70 60 90 40" />
+        </svg>
+    </div>
+    <div class="absolute bottom-40 right-10 opacity-30 pointer-events-none hidden md:block rotate-180 text-white animate-pulse">
+        <svg width="150" height="150" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M50 100 Q 10 50 50 0 Q 90 50 50 100 Z" />
+        </svg>
+    </div>
+
+    <div  class="container mx-auto px-0 relative z-10">
+
+        <div class="px-6">
+            <div class="text-center mb-16 fade-in-up opacity-0 translate-y-10 transition-all duration-1000 ease-out">
+                
+                <div class="mx-auto w-16 h-16 border border-dashed border-gray-600/40 rounded-full flex items-center justify-center mb-8 hover:scale-110 transition-transform">
+                    <img src="assets/blogo.png" alt="" class="w-10 h-10 object-contain opacity-80">
+                </div>
+
+                <h2 class="font-serif italic text-4xl md:text-5xl mb-6 text-gray-900">Let’s introduce ourselves!</h2>
+                
+                <p class="max-w-2xl mx-auto text-sm md:text-base text-gray-700 leading-relaxed font-sans mb-10 font-medium">
+                    We treat every love story that gets to us in the agency with due attention and sincere care. 
+                    Organizing a wedding for us is a wonderful journey with you, which brings only joy and pleasure.
+                </p>
+
+                <div class="flex items-center justify-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+                         alt="Jane Cooper" 
+                         class="w-12 h-12 rounded-full border-2 border-white shadow-sm object-cover hover:scale-110 transition-transform">
+                    <div class="text-left">
+                        <h4 class="font-serif italic text-lg leading-none text-gray-900">Jane Cooper</h4>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-600">Founder</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-20">
+                
+                <div class="group relative h-[500px] overflow-hidden rounded-sm cursor-pointer fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-200 shadow-xl hover:shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Kristin Watson" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+                    <div class="absolute bottom-8 left-0 w-full text-center transform transition-transform duration-500 group-hover:-translate-y-2 text-white">
+                        <h3 class="font-serif italic text-3xl mb-1">Kristin Watson</h3>
+                        <p class="text-[11px] uppercase tracking-widest opacity-90 mb-4">Florist / Founder</p>
+                        <div class="flex justify-center gap-4 opacity-0 transform translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#ddc1c2] transition-colors"><i class="fab fa-facebook-f text-xs"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#ddc1c2] transition-colors"><i class="fab fa-instagram text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative h-[500px] overflow-hidden rounded-sm cursor-pointer fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-400 shadow-xl hover:shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                         alt="Darlene Robertson" 
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+                    <div class="absolute bottom-8 left-0 w-full text-center transform transition-transform duration-500 group-hover:-translate-y-2 text-white">
+                        <h3 class="font-serif italic text-3xl mb-1">Darlene Robertson</h3>
+                        <p class="text-[11px] uppercase tracking-widest opacity-90 mb-4">Organizer / Decorator</p>
+                        <div class="flex justify-center gap-4 opacity-0 transform translate-y-4 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#ddc1c2] transition-colors"><i class="fab fa-facebook-f text-xs"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#ddc1c2] transition-colors"><i class="fab fa-twitter text-xs"></i></a>
+                            <a href="#" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#ddc1c2] transition-colors"><i class="fab fa-instagram text-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="w-px h-16 bg-gray-900/10 mx-auto mb-16 fade-in-up opacity-0 translate-y-10 transition-all duration-1000"></div>
+        </div>
+
+
+        <div id = "Testimonials"   class="fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-500">
+            
+            <div class="text-center mb-12 px-6">
+                <p class="uppercase tracking-widest text-xs font-bold text-gray-500 mb-2">Testimonials</p>
+                <h2 class="font-serif italic text-4xl mb-4 text-gray-900">Let’s create your wedding</h2>
+                <p class="text-xs text-gray-500 animate-pulse md:hidden">Swipe or hold to pause</p>
+            </div>
+
+            <div class="relative w-full overflow-hidden">
+                
+                <div class="absolute top-0 left-0 w-16 md:w-40 h-full bg-gradient-to-r from-[#ddc1c2] to-transparent z-20 pointer-events-none"></div>
+                <div class="absolute top-0 right-0 w-16 md:w-40 h-full bg-gradient-to-l from-[#ddc1c2] to-transparent z-20 pointer-events-none"></div>
+
+                <div class="flex gap-6 md:gap-8 w-max animate-marquee hover:pause-animation py-4">
+                    
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+                                 class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div>
+                                <h4 class="font-bold text-base text-gray-900">Wendy Pena</h4>
+                                <span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Praesent elit torquent a od tincidunt nec vivamus enim hac eleifend phasellus adipiscing vestibulum."</p>
+                    </div>
+
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+                                 class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div>
+                                <h4 class="font-bold text-base text-gray-900">Brandie Russell</h4>
+                                <span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Dignissim quam sem etiam luctus a a elit enim cum congue a adipiscing a per vestibulum."</p>
+                    </div>
+
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+                                 class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div>
+                                <h4 class="font-bold text-base text-gray-900">Emma Norton</h4>
+                                <span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Suspendisse parturient imperdiet metus aenean suspendisse arcu proin gravida faucibus magna massa."</p>
+                    </div>
+
+                      <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" 
+                                 class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div>
+                                <h4 class="font-bold text-base text-gray-900">Arthur Doyle</h4>
+                                <span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"The best decision we made for our wedding. The attention to detail was simply outstanding."</p>
+                    </div>
+
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div><h4 class="font-bold text-base text-gray-900">Wendy Pena</h4><span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span></div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Praesent elit torquent a od tincidunt nec vivamus enim hac eleifend phasellus adipiscing vestibulum."</p>
+                    </div>
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div><h4 class="font-bold text-base text-gray-900">Brandie Russell</h4><span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span></div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Dignissim quam sem etiam luctus a a elit enim cum congue a adipiscing a per vestibulum."</p>
+                    </div>
+                    <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div><h4 class="font-bold text-base text-gray-900">Emma Norton</h4><span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span></div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"Suspendisse parturient imperdiet metus aenean suspendisse arcu proin gravida faucibus magna massa."</p>
+                    </div>
+                      <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div><h4 class="font-bold text-base text-gray-900">Arthur Doyle</h4><span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span></div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"The best decision we made for our wedding. The attention to detail was simply outstanding."</p>
+                    </div>
+ <div class="w-[300px] md:w-[400px] bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer">
+                        <div class="flex items-center gap-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=150&q=80" class="w-12 h-12 rounded-full border-2 border-[#ddc1c2] object-cover">
+                            <div><h4 class="font-bold text-base text-gray-900">Arthur Doyle</h4><span class="text-[10px] uppercase text-gray-500 tracking-wider">Happy Customer</span></div>
+                        </div>
+                        <p class="text-sm text-gray-600 italic leading-relaxed">"The best decision we made for our wedding. The attention to detail was simply outstanding."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="border-gray-900/10 mt-20 max-w-sm mx-auto">
+
+    </div>
+</section>
+
+<section id="contact-section" class="py-24 bg-white relative overflow-hidden">
+    
+    <div class="container mx-auto px-6 mb-20">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+            <div class="fade-in-up opacity-0 translate-y-10 transition-all duration-1000 ease-out">
+                
+                <p class="uppercase tracking-widest text-xs font-bold text-gray-400 mb-2">Get in touch</p>
+                <h2 class="font-serif italic text-5xl text-gray-900 mb-8">
+                    We Call <span class="text-[#ddc1c2]">Our Home</span>
+                </h2>
+
+                <div class="flex items-start gap-4 mb-10">
+                    <div class="w-12 h-12 rounded-full bg-[#ddc1c2]/20 flex items-center justify-center text-[#ddc1c2] flex-shrink-0">
+                        <i class="fas fa-map-marker-alt text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-serif italic text-xl text-gray-900 mb-1">Visit Us</h4>
+                        <p class="text-gray-500 font-sans leading-relaxed">
+                            Haldwani, Uttarakhand, India<br>
+                            <span class="text-xs opacity-70">Open: 09:00 am — 06:00 pm</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative group w-full max-w-md">
+                    <div class="absolute inset-0 border-2 border-[#ddc1c2] transform translate-x-4 translate-y-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                    
+                    <div class="relative h-[350px] overflow-hidden bg-gray-100 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="BUIMB Team" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                        
+                        <div class="absolute bottom-0 left-0 bg-white/90 px-6 py-4 backdrop-blur-sm">
+                            <p class="font-serif italic text-lg text-gray-900">The Dream Team</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="bg-gray-50 p-8 md:p-12 rounded-sm fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-200 shadow-lg relative">
+                
+                <div class="absolute top-6 right-8 text-[#ddc1c2] opacity-20">
+                    <i class="fas fa-leaf text-6xl transform rotate-45"></i>
+                </div>
+
+                <h3 class="font-serif italic text-3xl text-gray-900 mb-8">Write to us</h3>
+
+                <form id="contactForm" class="space-y-6">
+                    
+                    <div class="relative group">
+                        <input type="text" id="name" required
+                               class="peer w-full bg-transparent border-b border-gray-300 py-3 text-gray-900 focus:outline-none focus:border-[#ddc1c2] transition-colors placeholder-transparent">
+                        <label for="name" 
+                               class="absolute left-0 -top-3.5 text-xs text-gray-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#ddc1c2]">
+                            Your Name
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="relative group">
+                            <input type="email" id="email" required
+                                   class="peer w-full bg-transparent border-b border-gray-300 py-3 text-gray-900 focus:outline-none focus:border-[#ddc1c2] transition-colors placeholder-transparent">
+                            <label for="email" 
+                                   class="absolute left-0 -top-3.5 text-xs text-gray-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#ddc1c2]">
+                                Email Address
+                            </label>
+                        </div>
+                        <div class="relative group">
+                            <input type="tel" id="phone" 
+                                   class="peer w-full bg-transparent border-b border-gray-300 py-3 text-gray-900 focus:outline-none focus:border-[#ddc1c2] transition-colors placeholder-transparent">
+                            <label for="phone" 
+                                   class="absolute left-0 -top-3.5 text-xs text-gray-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#ddc1c2]">
+                                Phone (Optional)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <textarea id="message" rows="4" required
+                                  class="peer w-full bg-transparent border-b border-gray-300 py-3 text-gray-900 focus:outline-none focus:border-[#ddc1c2] transition-colors placeholder-transparent resize-none"></textarea>
+                        <label for="message" 
+                               class="absolute left-0 -top-3.5 text-xs text-gray-500 transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-[#ddc1c2]">
+                            Tell us about your event
+                        </label>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" 
+                                class="group relative px-8 py-4 bg-gray-900 text-white text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:shadow-xl">
+                            <span class="absolute inset-0 w-full h-full bg-[#ddc1c2] transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></span>
+                            <span class="relative z-10 group-hover:text-gray-900 transition-colors duration-300">
+                                Send Message <i class="fas fa-paper-plane ml-2"></i>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="pt-4 mt-2">
+    <a href="https://wa.me/918791218377?text=Hi,%20I%20want%20to%20inquire%20about%20wedding%20planning." 
+       target="_blank"
+       class="group relative px-8 py-4 bg-green-600 text-white text-xs font-bold uppercase tracking-widest overflow-hidden transition-all hover:shadow-xl w-full flex items-center justify-center text-center">
+        <span class="absolute inset-0 w-full h-full bg-green-700 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 ease-in-out"></span>
+        <span class="relative z-10 group-hover:text-white transition-colors duration-300 flex items-center gap-2">
+            <i class="fab fa-whatsapp text-lg"></i> Chat on WhatsApp
+        </span>
+    </a>
+</div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="w-full h-[400px] grayscale hover:grayscale-0 transition-all duration-700 fade-in-up opacity-0 translate-y-10 transition-all duration-1000 delay-300">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3485.466041697341!2d79.515!3d29.218!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a09ad155555555%3A0x1234567890abcdef!2sHaldwani%2C%20Uttarakhand!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+            width="100%" 
+            height="100%" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+
+</section>
+ <footer class="bg-[#111111] text-white pt-20 pb-10 relative overflow-hidden font-sans">
+
+    <div class="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="footer-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1" fill="currentColor" />
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#footer-pattern)" />
+        </svg>
+    </div>
+
+    <div class="container mx-auto px-6 relative z-10">
+
+        <div class="border-b border-gray-800 pb-16 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+            
+            <div class="lg:w-1/2">
+                <p class="text-[#ddc1c2] text-xs font-bold uppercase tracking-widest mb-2">Stay Connected</p>
+                <h2 class="font-serif italic text-3xl md:text-4xl">Subscribe to our newsletter</h2>
+            </div>
+
+            <div class="lg:w-1/2 w-full max-w-md">
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Your email address" 
+                           class="w-full bg-gray-800 border border-gray-700 text-gray-300 px-6 py-4 focus:outline-none focus:border-[#ddc1c2] transition-colors rounded-sm placeholder-gray-500">
+                    <button type="button" class="bg-[#ddc1c2] text-gray-900 px-8 py-4 font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors duration-300 whitespace-nowrap">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-gray-500 text-xs mt-3">*We promise not to spam you.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+
+            <div class="space-y-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 border border-[#ddc1c2] rounded-full flex items-center justify-center text-[#ddc1c2]">
+                       <img src="/assets/blogo.png" alt="">
+                    </div>
+                    
+                    <span class="font-serif italic text-2xl font-bold">BUIMB</span>
+                </div>
+                
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    We create unforgettable events and weddings. Let us handle the details while you enjoy your special moments.
+                </p>
+
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-[#ddc1c2] hover:text-gray-900 transition-all duration-300 group">
+                        <i class="fab fa-facebook-f group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-[#ddc1c2] hover:text-gray-900 transition-all duration-300 group">
+                        <i class="fab fa-instagram group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-[#ddc1c2] hover:text-gray-900 transition-all duration-300 group">
+                        <i class="fab fa-pinterest-p group-hover:-translate-y-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="font-serif italic text-xl mb-8">Useful Links</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">About Us</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Our Services</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Portfolio Gallery</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Contact Us</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif italic text-xl mb-8">Our Services</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Wedding Planning</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Decoration & Styling</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Floristics</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Corporate Events</a></li>
+                    <li><a href="#" class="hover:text-[#ddc1c2] hover:translate-x-2 transition-all duration-300 inline-block">Catering</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-serif italic text-xl mb-8">Contact Info</h4>
+                <ul class="space-y-6 text-sm text-gray-400">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-map-marker-alt text-[#ddc1c2] mt-1"></i>
+                        <span>Haldwani, Uttarakhand,<br>India 263139</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-phone-alt text-[#ddc1c2]"></i>
+                        <span>+91 987 654 3210</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-envelope text-[#ddc1c2]"></i>
+                        <a href="mailto:info@buimb.com" class="hover:text-white transition-colors">info@buimb.com</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500">
+            <p>© 2024 BUIMB Wedding Agency. All rights reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-[#ddc1c2] transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-[#ddc1c2] transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-[#ddc1c2] transition-colors">Cookies</a>
+            </div>
+        </div>
+    </div>
+
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-[#ddc1c2] text-gray-900 w-12 h-12 flex items-center justify-center rounded-full shadow-lg translate-y-20 opacity-0 transition-all duration-500 hover:bg-white hover:scale-110 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+</footer>
+    
+    
+
+    <script>
+        // --- Navbar Scroll Logic ---
+        const nav = document.getElementById('main-nav');
+        const topBar = document.getElementById('top-bar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+                nav.classList.remove('md:top-12');
+                nav.classList.add('top-0');
+                if(topBar) topBar.classList.add('-translate-y-full');
+            } else {
+                nav.classList.remove('scrolled');
+                nav.classList.add('md:top-12');
+                nav.classList.remove('top-0');
+                if(topBar) topBar.classList.remove('-translate-y-full');
+            }
+        });
+
+        // --- Mobile Menu Logic ---
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            // Change icon from bars to times (X)
+            const icon = mobileBtn.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // --- Slider Logic ---
+        const slides = document.querySelectorAll('.slide-container');
+        const nextBtn = document.getElementById('next-btn');
+        let currentSlide = 0;
+        const slideInterval = 5000;
+        let autoSlideTimer;
+
+        function changeSlide(nextIndex) {
+            slides[currentSlide].classList.remove('active');
+            slides[nextIndex].classList.add('active');
+            currentSlide = nextIndex;
+        }
+
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % slides.length;
+            changeSlide(nextIndex);
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(nextSlide, slideInterval);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        resetTimer();
+
+    // --- Scroll Reveal Animation Logic ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15 // Jab 15% element dikhega tab animation trigger hogi
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target); // Animation sirf ek baar chalegi
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(el => {
+            observer.observe(el);
+        });
+
+
+        
+        const observerOptions2 = {
+            root: null,
+            threshold: 0.15 // Thoda scroll karne ke baad trigger hoga
+        };
+
+        const observer2 = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions2);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer2.observe(el);
+        });
+        
+
+const observerFull = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('#team-testimonials .fade-in-up').forEach(el => {
+        observerFull.observe(el);
+    });
+
+
+    // 1. Scroll Reveal Observer
+    const observerContact = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('#contact-section .fade-in-up').forEach(el => {
+        observerContact.observe(el);
+    });
+
+    // 2. Simple Form Animation on Submit (Demo)
+   // --- REAL FORM SUBMISSION LOGIC ---
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const btn = this.querySelector('button');
+        const originalText = btn.innerHTML;
+        
+        // Get values from inputs
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const message = document.getElementById('message').value;
+
+        // Change button to loading state
+        btn.innerHTML = '<span class="relative z-10">Sending...</span>';
+        btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+        try {
+            // UPDATED PATH: Use relative path /api/contact instead of localhost:5000
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email, phone, message })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Success Animation
+                btn.innerHTML = '<span class="relative z-10"><i class="fas fa-check"></i> Sent!</span>';
+                btn.classList.remove('bg-gray-900');
+                btn.classList.add('bg-green-600');
+                
+                // Clear Form
+                this.reset();
+
+                // Reset Button after 3 seconds
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.add('bg-gray-900');
+                    btn.classList.remove('bg-green-600', 'opacity-75', 'cursor-not-allowed');
+                }, 3000);
+            } else {
+                alert("Error sending message. Please try again.");
+                btn.innerHTML = originalText;
+            }
+
+        } catch (error) {
+            console.error('Error:', error);
+            alert("Server error. Is the backend running?");
+            btn.innerHTML = originalText;
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+        }
+    });
+    // Show button when scrolling down
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+            backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            backToTopBtn.classList.add('translate-y-0', 'opacity-100');
+        } else {
+            backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            backToTopBtn.classList.remove('translate-y-0', 'opacity-100');
+        }
+    });
+
+    // Scroll to top on click
+    backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+// Check karo user login hai ya nahi
+    const username = localStorage.getItem('user');
+    const navList = document.querySelector('.nav-text'); // Desktop Menu List
+
+    if (username) {
+        // Agar user login hai, to Login button hata kar Logout button lagao
+        // UPDATED SELECTOR: Use /auth instead of auth.html
+        const loginBtn = navList.querySelector('a[href="/auth"]');
+        if(loginBtn) {
+            loginBtn.innerHTML = `<i class="fas fa-user-check"></i> ${username}`;
+            loginBtn.href = "#"; // Link disable kar do taaki click na ho
+            
+            // Logout Button Add karo
+            const logoutLi = document.createElement('li');
+            logoutLi.innerHTML = `
+                <button onclick="logout()" class="text-red-500 hover:text-red-700 font-bold uppercase text-[13px] tracking-widest transition-colors ml-4">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            `;
+            navList.appendChild(logoutLi);
+        }
+    }
+
+    // Logout Function
+    function logout() {
+        localStorage.removeItem('user'); // Data clear karo
+        window.location.reload(); // Page refresh karo
+    }
+    </script>
+</body>
+</html>
